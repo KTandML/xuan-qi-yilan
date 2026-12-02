@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>玄炁殿 115年12月宜蘭進香</title>
+    <style>
+      :root {
+        --bg: #faf6ee;
+        --card: #fff;
+        --ink: #2b2118;
+        --mute: #7a6a58;
+        --line: #e6dccb;
+        --red: #b3261e;
+        --gold: #c8902a;
+        --soft: #fbeee0;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #1b1511;
+          --card: #271f19;
+          --ink: #f1e8da;
+          --mute: #b3a28c;
+          --line: #3b3027;
+          --red: #ef6b5f;
+          --gold: #e0b050;
+          --soft: #33271d;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #1b1511;
+        --card: #271f19;
+        --ink: #f1e8da;
+        --mute: #b3a28c;
+        --line: #3b3027;
+        --red: #ef6b5f;
+        --gold: #e0b050;
+        --soft: #33271d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+          sans-serif;
+      }
+      header {
+        background: linear-gradient(135deg, #8c1c13, #b3261e 60%, #c8902a);
+        color: #fff;
+        padding: 22px 16px 16px;
+        text-align: center;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 2px;
+      }
+      header p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        opacity: 0.9;
+      }
+      nav {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 5;
+        display: flex;
+        overflow-x: auto;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      nav button {
+        flex: 1 0 auto;
+        border: 0;
+        background: none;
+        color: var(--mute);
+        padding: 12px 14px;
+        font: inherit;
+        font-size: 15px;
+        border-bottom: 3px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      nav button.on {
+        color: var(--red);
+        border-color: var(--red);
+        font-weight: 700;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 14px 12px 40px;
+      }
+      section {
+        display: none;
+      }
+      section.on {
+        display: block;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        margin: 0 0 12px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 8px;
+        color: var(--red);
+      }
+      h3 {
+        font-size: 15px;
+        margin: 14px 0 6px;
+      }
+      .day {
+        background: var(--soft);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-weight: 700;
+        margin: 6px 0 10px;
+      }
+      .ev {
+        display: flex;
+        gap: 10px;
+        padding: 9px 0;
+        border-top: 1px dashed var(--line);
+      }
+      .ev:first-of-type {
+        border-top: 0;
+      }
+      .t {
+        flex: 0 0 92px;
+        font-weight: 700;
+        color: var(--gold);
+        font-size: 14px;
+      }
+      .b {
+        flex: 1;
+      }
+      .b small {
+        display: block;
+        color: var(--mute);
+      }
+      .drive {
+        margin: 2px 0 2px 102px;
+        font-size: 13px;
+        color: var(--mute);
+      }
+      a.map {
+        display: inline-block;
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--red);
+        text-decoration: none;
+        border: 1px solid var(--red);
+        border-radius: 99px;
+        padding: 1px 10px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 0;
+        border-top: 1px dashed var(--line);
+      }
+      .row:first-child {
+        border-top: 0;
+      }
+      .role {
+        color: var(--mute);
+        font-size: 13px;
+      }
+      .tag {
+        display: inline-block;
+        background: var(--soft);
+        border-radius: 99px;
+        padding: 2px 10px;
+        margin: 2px 4px 2px 0;
+        font-size: 14px;
+      }
+      .ph {
+        color: var(--red);
+        text-decoration: underline;
+        cursor: pointer;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      ul {
+        padding-left: 20px;
+        margin: 4px 0;
+      }
+      li {
+        margin: 3px 0;
+      }
+      .ck {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-top: 1px dashed var(--line);
+      }
+      .ck input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--red);
+      }
+      .ck label {
+        flex: 1;
+      }
+      .ck.done label {
+        text-decoration: line-through;
+        color: var(--mute);
+      }
+      .ck .x {
+        border: 0;
+        background: none;
+        color: var(--mute);
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .add {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+        align-items: center;
+      }
+      input[type="text"] {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 9px 10px;
+        font: inherit;
+      }
+      button.pri {
+        flex-shrink: 0;
+        white-space: nowrap;
+        border: 0;
+        background: var(--red);
+        color: #fff;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .bar {
+        height: 8px;
+        background: var(--line);
+        border-radius: 9px;
+        overflow: hidden;
+        margin: 6px 0 10px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--gold);
+        width: 0;
+      }
+      .opt {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin: 6px 0;
+        cursor: pointer;
+      }
+      .opt-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
+      .opt-top span {
+        flex: 1;
+      }
+      .opt-top b {
+        color: var(--red);
+      }
+      .opt-del {
+        border: 0;
+        background: none;
+        color: var(--mute);
+        font-size: 16px;
+        padding: 2px 6px;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      .opt-del:hover {
+        color: var(--red);
+        background: var(--line);
+      }
+      .opt-voters {
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .opt.me {
+        border-color: var(--red);
+        background: var(--soft);
+      }
+      .msg {
+        padding: 10px 0;
+        border-top: 1px dashed var(--line);
+      }
+      .msg .meta {
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .msg p {
+        margin: 2px 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .hint {
+        color: var(--mute);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🏮 玄炁殿 宜蘭進香</h1>
+      <p>民國115年12月12日（六）– 13日（日）｜兩天一夜</p>
+    </header>
+    <nav id="nav"></nav>
+    <main>
+      <section id="s-plan">
+        <div class="card">
+          <h2>🌙 12/11 出發前</h2>
+          <div class="ev">
+            <div class="t">11:20</div>
+            <div class="b">育嘉載靜儀；霖毓載子顥、壬君</div>
+          </div>
+          <div class="ev">
+            <div class="t">子時<br />00:00–01:00</div>
+            <div class="b">開始準備：事前檢查、淨車、請聖物</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Day 1・12/12 夜衝參拜 ➔ 傳藝漫遊 ➔ 酒廠巡禮 ➔ 民宿趴</h2>
+          <div class="ev">
+            <div class="t">01:00</div>
+            <div class="b">
+              台中梧棲出發<small
+                >02:30 育嘉車載家芳；前往梅花山三清宮約 1.5
+                小時，車上輪流休息補眠</small
+              >
+            </div>
+          </div>
+          <div class="ev">
+            <div class="t">05:00</div>
+            <div class="b">
+              抵達宜蘭梅花山三清宮<small>停留約 1.5 小時</small
+              ><a
+                class="map"
+                target="_blank"
+                rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=宜蘭梅花山三清宮"
+                >🗺 導航</a
+              >
+            </div>
+          </div>
+          <div class="ev">
+            <div class="t">06:30</div>
+            <div class="b">享用早餐（現場付現）</div>
+          </div>
+          <div class="drive">🚗 車程約 30 分鐘</div>
+          <div class="ev">
+            <div class="t">08:00–08:30</div>
+            <div class="b">
+              宜蘭幾米公園<small>停留 30 分鐘</small
+              ><a
+                class="map"
+                target="_blank"
+                rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=宜蘭幾米公園"
+                >🗺 導航</a
+              >
+            </div>
+          </div>
+          <div class="drive">🚗 車程約 30 分鐘</div>
+          <div class="ev">
+            <div class="t">09:00–13:00</div>
+            <div class="b">
+              國立傳統藝術中心（宜蘭傳藝園區）<small
+                >停留 4 小時。園區大、好拍照！手作
+                DIY、逛老街、看民俗表演。午餐自理（餐廳小吃多）。已購票</small
+              ><a
+                class="map"
+                target="_blank"
+                rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=國立傳統藝術中心"
+                >🗺 導航</a
+              >
+            </div>
+          </div>
+          <div class="drive">🚗 車程約 25 分鐘</div>
+          <div class="ev">
+            <div class="t">13:30–15:00</div>
+            <div class="b">
+              金車噶瑪蘭威士忌酒廠<small
+                >停留 1.5
+                小時。參觀生產線、品酒（開車者請勿飲酒）；二樓伯朗咖啡館可休憩。現場購票</small
+              ><a
+                class="map"
+                target="_blank"
+                rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=金車噶瑪蘭威士忌酒廠"
+                >🗺 導航</a
+              >
+            </div>
+          </div>
+          <div class="drive">🚗 車程約 20 分鐘</div>
+          <div class="ev">
+            <div class="t">15:30</div>
+            <div class="b">
+              辦理入住「家太幸福」民宿 ＆ 歡樂 Night<small
+                >15:30–16:30 放置行李、小人躲貓貓遊戲</small
+              ><a
+                class="map"
+                target="_blank"
+                rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=宜蘭 家太幸福 民宿"
+                >🗺 導航</a
+              >
+            </div>
+          </div>
+          <div class="ev">
+            <div class="t">16:30</div>
+            <div class="b">
+              生火<small>晚餐：民宿烤肉 BBQ ＋ 歡樂火鍋趴</small>
+            </div>
+          </div>
+          <div class="ev">
+            <div class="t">夜間</div>
+            <div class="b">開趴模式！唱 KTV、打麻將、玩桌遊、聊天</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Day 2・12/13（日）睡到自然醒 ➔ 澎湃海鮮 ➔ 輕鬆賦歸</h2>
+          <div class="ev">
+            <div class="t">11:00</div>
+            <div class="b">家太幸福民宿・慢活晨光</div>
+          </div>
+          <div class="ev">
+            <div class="t">11:30–12:30</div>
+            <div class="b">
+              午餐：大溪漁港海鮮合菜<small>（待投票，見留言板）</small
+              ><a
+                class="map"
+                target="_blank"
+                rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=大溪漁港"
+                >🗺 導航</a
+              >
+            </div>
+          </div>
+          <div class="ev">
+            <div class="t">12:30</div>
+            <div class="b">車程返回台中梧棲</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s-mem">
+        <div class="card">
+          <h2>👥 成員與職位</h2>
+          <div id="members"></div>
+          <p class="hint">
+            點職位或手機即可編輯，上傳網址開啟時會自動同步給所有人。
+          </p>
+        </div>
+        <div class="card">
+          <h2>🚗 車輛分配</h2>
+          <h3>育嘉車（司機：育嘉；換手：宸星、家芳）</h3>
+          <div id="car1"></div>
+          <h3>霖毓車（司機：霖毓）</h3>
+          <div id="car2"></div>
+        </div>
+        <div class="card">
+          <h2>🍖 晚餐分組</h2>
+          <h3>烤肉組</h3>
+          <span class="tag">家芳</span><span class="tag">于珊</span
+          ><span class="tag">子顥</span><span class="tag">靜儀</span>
+          <h3>清潔組</h3>
+          <span class="tag">壬君</span><span class="tag">宸星</span
+          ><span class="tag">芸溱</span>
+          <p class="hint">（互相幫忙）</p>
+        </div>
+        <div class="card">
+          <h2>🛏 房間分配</h2>
+          <div class="row"><span>四人房</span><span>于珊、霖毓</span></div>
+          <div class="row">
+            <span>四人房</span><span>家芳、宸星、壬君、子顥</span>
+          </div>
+          <div class="row"><span>雙人房</span><span>靜儀</span></div>
+          <div class="row"><span>雙人房</span><span>育嘉、芸溱</span></div>
+        </div>
+      </section>
+
+      <section id="s-note">
+        <div class="card">
+          <h2>👔 12月宜蘭進香服裝</h2>
+          <ul>
+            <li>👦 男生：冬季外套＋夏季短袖辦事服＆黑長褲</li>
+            <li>👧 女生：冬季外套＋冬季長袖辦事服＆黑長褲</li>
+          </ul>
+          <p>⚠️ 進香完畢可換回自帶的便服，記得注意保暖喔！</p>
+        </div>
+        <div class="card">
+          <h2>💰 費用支出</h2>
+          <ul>
+            <li>📄 保險已付清</li>
+            <li>🥣 三清宮早餐：現場付現</li>
+            <li>🧱 宜蘭傳藝園區：已購票</li>
+            <li>🥃 金車：只能現場購票</li>
+            <li>🏡 民宿：已付訂金，餘款現場付現</li>
+            <li>🧹 清潔費押金：現場付現，隔日退還</li>
+            <li>🥩 食材：現場付現及當日採買</li>
+            <li>🧋 飲料：前日供品及當日採買</li>
+            <li>🍻 酒品：已採買完畢</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="s-pack">
+        <div class="card">
+          <div id="pk-sum" class="hint"></div>
+          <div class="bar"><i id="pk-bar"></i></div>
+          <p class="hint">
+            每個項目都能新增或刪除（✕），只存在你自己的手機，不會影響別人。
+            <span class="ph" id="rst">還原預設</span>
+          </p>
+        </div>
+        <div id="packs"></div>
+      </section>
+
+      <section id="s-board">
+        <div class="card">
+          <h2>🗳 12/13 午餐投票</h2>
+          <div class="add" style="margin-top: 0; margin-bottom: 10px">
+            <input
+              type="text"
+              id="voter-name"
+              placeholder="請先輸入你的姓名（例如：家芳）"
+              maxlength="16"
+            />
+          </div>
+          <div id="poll"></div>
+          <div class="add">
+            <input
+              type="text"
+              id="newopt"
+              placeholder="新增選項（其他）"
+              maxlength="40"
+            /><button type="button" class="pri" id="addopt">新增</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>💬 留言板</h2>
+          <div class="add">
+            <input
+              type="text"
+              id="nick"
+              placeholder="你的名字"
+              maxlength="12"
+              style="flex: 0 0 110px"
+            /><input
+              type="text"
+              id="msgtxt"
+              placeholder="想說什麼…"
+              maxlength="300"
+            /><button type="button" class="pri" id="send">送出</button>
+          </div>
+          <p class="hint" id="dbst">檢查連線環境中…</p>
+          <div id="msgs"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        deleteDoc,
+        onSnapshot,
+        query,
+        orderBy,
+        limit,
+      } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyAjBx6scnKrlWQrnafnIe3hH7HpLcSPoJE",
+        authDomain: "xuan-qi.firebaseapp.com",
+        projectId: "xuan-qi",
+        storageBucket: "xuan-qi.firebasestorage.app",
+        messagingSenderId: "574855455661",
+        appId: "1:574855455661:web:dd143626631cad9692f724",
+        measurementId: "G-EJVQ6NVNDJ",
+      };
+
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c])
+        );
+      const LS = {
+        get(k, d) {
+          try {
+            const v = localStorage.getItem(k);
+            return v !== null ? JSON.parse(v) : d;
+          } catch (e) {
+            return d;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch (e) {}
+        },
+      };
+      const decode = (s) => {
+        const t = document.createElement("textarea");
+        t.innerHTML = s;
+        return t.value;
+      };
+
+      function toast(t) {
+        const d = document.createElement("div");
+        d.textContent = t;
+        d.style.cssText =
+          "position:fixed;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#b3261e;color:#fff;padding:10px 14px;border-radius:10px;z-index:100;text-align:center";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 2800);
+      }
+
+      /* tabs */
+      const tabs = [
+        ["plan", "📅 行程"],
+        ["mem", "👥 成員"],
+        ["note", "⚠️ 注意事項"],
+        ["pack", "🎒 行李"],
+        ["board", "💬 留言板"],
+      ];
+      $("#nav").innerHTML = tabs
+        .map((t) => `<button data-t="${t[0]}">${t[1]}</button>`)
+        .join("");
+      function show(t) {
+        document
+          .querySelectorAll("section")
+          .forEach((s) => s.classList.toggle("on", s.id === "s-" + t));
+        document
+          .querySelectorAll("nav button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+        if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
+        window.scrollTo(0, 0);
+      }
+      $("#nav").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b) show(b.dataset.t);
+      };
+      show(
+        tabs.some((t) => "#" + t[0] === location.hash)
+          ? location.hash.slice(1)
+          : "plan"
+      );
+
+      /* members */
+      const M = [
+        ["霖毓", "堂主、霖毓車司機"],
+        ["育嘉", "準副堂主、現任爐主、育嘉車司機、食材飲料採買"],
+        ["宸星", "準爐主、現任採購組長、育嘉車換手司機、食材飲料採買"],
+        ["家芳", "準副爐主、會計、育嘉車換手司機、行程規劃"],
+        ["于珊", "成員"],
+        ["芸溱", "成員"],
+        ["壬君", "成員"],
+        ["子顥", "成員"],
+        ["靜儀", "成員"],
+      ];
+      const defaultPhones = {
+        霖毓: "0931319955",
+        育嘉: "0963755685",
+        宸星: "0984528810",
+        家芳: "0922080455",
+        于珊: "0905712022",
+        壬君: "0937730969",
+        子顥: "0928005245",
+        靜儀: "0932177088",
+      };
+      const phones = LS.get("yl-phones", defaultPhones);
+      const roles = LS.get("yl-roles", {});
+      function renderMembers() {
+        $("#members").innerHTML = M.map(
+          (m) =>
+            `<div class="row"><div><b>${m[0]}</b><div class="role rl" data-n="${
+              m[0]
+            }" style="cursor:pointer">${esc(
+              roles[m[0]] !== undefined ? roles[m[0]] : m[1]
+            )} ✏️</div></div><span class="ph" data-n="${m[0]}">${
+              phones[m[0]] ? "📞 " + esc(phones[m[0]]) : "＋填寫手機"
+            }</span></div>`
+        ).join("");
+      }
+      const cars = [
+        ["#car1", ["育嘉", "宸星", "家芳", "靜儀", "芸溱"]],
+        ["#car2", ["霖毓", "于珊", "壬君", "子顥"]],
+      ];
+      cars.forEach(
+        (c) =>
+          ($(c[0]).innerHTML = c[1]
+            .map((n) => `<span class="tag">${n}</span>`)
+            .join(""))
+      );
+      renderMembers();
+
+      /* packing */
+      const G = {
+        隨身行李:
+          "包包,手機,行動電源,充電器,錢包,常用藥（暈車藥等）,雨傘/雨衣,水壺/保溫瓶",
+        "行李箱/行李袋":
+          "內衣褲,衣服,褲子/裙子,襪子,盥洗用品,浴巾,毛巾,牙刷,牙膏,延長線,吹風機,梳子,髮圈,拖鞋,化妝用品",
+        師父用品: "毛巾,水杯,茶葉,茶壺,服裝",
+        共用: "臂章,冰桶,飲料,酒,小人,桌遊,喇叭,相機,空拍機,硬碟,腳架",
+      };
+      let P = LS.get("yl-pack", { done: {}, extra: {}, gone: {} });
+      function renderPack() {
+        let tot = 0,
+          dn = 0;
+        $("#packs").innerHTML = Object.entries(G)
+          .map(([g, s], gi) => {
+            const items = s
+              .split(",")
+              .concat((P.extra && P.extra[g]) || [])
+              .filter((n) => !(P.gone || {})[g + "|" + n])
+              .map((n) => [n, 1]);
+            return (
+              `<div class="card"><h2>${g}</h2>` +
+              items
+                .map(([n, x], idx) => {
+                  const k = g + "|" + n,
+                    d = !!(P.done && P.done[k]);
+                  tot++;
+                  if (d) dn++;
+                  return `<div class="ck ${
+                    d ? "done" : ""
+                  }"><input type="checkbox" id="c${gi}_${idx}" data-k="${esc(
+                    k
+                  )}" ${d ? "checked" : ""}><label for="c${gi}_${idx}">${esc(
+                    n
+                  )}</label>${
+                    x
+                      ? `<button type="button" class="x" data-g="${esc(
+                          g
+                        )}" data-n="${esc(n)}" aria-label="刪除">✕</button>`
+                      : ""
+                  }</div>`;
+                })
+                .join("") +
+              `<div class="add"><input type="text" placeholder="自行新增…" data-add="${esc(
+                g
+              )}" maxlength="30"><button type="button" class="pri" data-addb="${esc(
+                g
+              )}">新增</button></div></div>`
+            );
+          })
+          .join("");
+        $("#pk-sum").textContent = `已裝備 ${dn} / ${tot}`;
+        $("#pk-bar").style.width = (tot ? (dn / tot) * 100 : 0) + "%";
+      }
+
+      $("#packs").addEventListener("change", (e) => {
+        if (!e.target.dataset.k) return;
+        const k = decode(e.target.dataset.k);
+        P.done = P.done || {};
+        if (e.target.checked) P.done[k] = 1;
+        else delete P.done[k];
+        LS.set("yl-pack", P);
+        renderPack();
+      });
+
+      function addItem(g) {
+        const i = Array.from(document.querySelectorAll("[data-add]")).find(
+          (el) => decode(el.dataset.add) === g
+        );
+        if (!i) return;
+        const v = i.value.trim();
+        if (!v) {
+          toast("請先輸入行李項目名稱");
+          i.focus();
+          return;
+        }
+        if (P.gone) delete P.gone[g + "|" + v];
+        P.extra = P.extra || {};
+        if (!(G[g].split(",").includes(v) || (P.extra[g] || []).includes(v)))
+          (P.extra[g] = P.extra[g] || []).push(v);
+        LS.set("yl-pack", P);
+        renderPack();
+        toast("已新增：" + v);
+      }
+      $("#packs").addEventListener("click", (e) => {
+        const x = e.target.closest(".x"),
+          a = e.target.closest("[data-addb]");
+        if (x) {
+          const g = decode(x.dataset.g),
+            n = decode(x.dataset.n);
+          (P.gone = P.gone || {})[g + "|" + n] = 1;
+          if (P.done) delete P.done[g + "|" + n];
+          LS.set("yl-pack", P);
+          renderPack();
+        }
+        if (a) addItem(decode(a.dataset.addb));
+      });
+      $("#packs").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.dataset.add) {
+          e.preventDefault();
+          addItem(decode(e.target.dataset.add));
+        }
+      });
+      renderPack();
+      $("#rst").onclick = function () {
+        if (this.dataset.s !== "1") {
+          this.dataset.s = "1";
+          this.textContent = "再按一次確認還原";
+          return;
+        }
+        P = { done: {}, extra: {}, gone: {} };
+        LS.set("yl-pack", P);
+        renderPack();
+        this.dataset.s = "";
+        this.textContent = "還原預設";
+        toast("已還原預設行李清單");
+      };
+
+      /* 姓名投票與留言（本機快取 + 雲端即時同步雙重備援） */
+      const savedName = LS.get("yl-nick", "");
+      $("#voter-name").value = savedName;
+      $("#nick").value = savedName;
+
+      $("#voter-name").addEventListener("input", (e) => {
+        const v = e.target.value;
+        LS.set("yl-nick", v);
+        if (!$("#nick").value) $("#nick").value = v;
+        renderPoll();
+      });
+
+      let votes = LS.get("yl-votes", []);
+      let opts = LS.get("yl-opts", []);
+      let msgs = LS.get("yl-msgs", []);
+      const BASE = ["大溪漁港吃海鮮", "睡到飽直接回台中"];
+
+      function renderPoll() {
+        const fixed = BASE.map((l, i) => ({ id: "b" + i, l, custom: false }));
+        const custom = opts.map((o) => ({ ...o, custom: true }));
+        const all = fixed.concat(custom);
+        const myName = $("#voter-name").value.trim();
+        $("#poll").innerHTML =
+          all
+            .map((o) => {
+              const matched = votes.filter((v) => v.opt === o.id);
+              const isMe = myName && matched.some((v) => v.name === myName);
+              const voterNames = matched
+                .map((v) => v.name)
+                .filter(Boolean)
+                .join("、");
+              return `<div class="opt ${isMe ? "me" : ""}" data-o="${esc(
+                o.id
+              )}">
+<div class="opt-top">
+  <span>${esc(o.l)}</span>
+  <b>${matched.length} 票</b>
+  ${
+    o.custom
+      ? `<button type="button" class="opt-del" data-delopt="${esc(
+          o.id
+        )}" title="刪除此選項">✕</button>`
+      : ""
+  }
+</div>
+${voterNames ? `<div class="opt-voters">已投：${esc(voterNames)}</div>` : ""}
+</div>`;
+            })
+            .join("") +
+          `<p class="hint">共 ${votes.length} 人投票，輸入姓名後點選項即可投票／改票</p>`;
+      }
+
+      function renderMsgs() {
+        $("#msgs").innerHTML = msgs.length
+          ? msgs
+              .map(
+                (m) =>
+                  `<div class="msg"><div class="meta">${esc(
+                    m.name || "匿名"
+                  )}・${new Date(m.ts).toLocaleString("zh-TW", {
+                    month: "numeric",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}</div><p>${esc(m.text)}</p></div>`
+              )
+              .join("")
+          : '<p class="hint">還沒有留言，來搶頭香吧！</p>';
+      }
+      renderPoll();
+      renderMsgs();
+
+      /* Firebase 雲端連線 */
+      let db = null,
+        cloudReady = false;
+      const isLocalFile = location.protocol === "file:";
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        const er = (e) => {
+          cloudReady = false;
+          $("#dbst").textContent = isLocalFile
+            ? "ℹ️ 目前為本機檔案開啟（重新整理資料會保留）；上傳至 GitHub 網址後即可多人同步。"
+            : "⚠️ 雲端連線異常（已暫存於本機）：" + ((e && e.message) || "");
+        };
+
+        onSnapshot(
+          query(collection(db, "msgs"), orderBy("ts", "desc"), limit(100)),
+          (s) => {
+            cloudReady = true;
+            $("#dbst").textContent =
+              "✅ 已連線雲端，大家看到的是同一份投票與留言";
+            msgs = s.docs.map((d) => d.data());
+            LS.set("yl-msgs", msgs);
+            renderMsgs();
+          },
+          er
+        );
+
+        onSnapshot(
+          collection(db, "votes"),
+          (s) => {
+            cloudReady = true;
+            votes = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+            LS.set("yl-votes", votes);
+            renderPoll();
+          },
+          er
+        );
+
+        onSnapshot(
+          collection(db, "pollopts"),
+          (s) => {
+            cloudReady = true;
+            opts = s.docs.map((d) => ({ id: d.id, l: d.data().label }));
+            LS.set("yl-opts", opts);
+            renderPoll();
+          },
+          er
+        );
+
+        onSnapshot(
+          collection(db, "roles"),
+          (s) => {
+            s.docs.forEach((d) => (roles[d.id] = d.data().v));
+            LS.set("yl-roles", roles);
+            renderMembers();
+          },
+          er
+        );
+
+        onSnapshot(
+          collection(db, "phones"),
+          (s) => {
+            s.docs.forEach((d) => (phones[d.id] = d.data().v));
+            LS.set("yl-phones", phones);
+            renderMembers();
+          },
+          er
+        );
+
+        if (isLocalFile) {
+          setTimeout(() => {
+            if (!cloudReady) {
+              $("#dbst").textContent =
+                "ℹ️ 目前為本機檔案模式（資料已自動儲存於本機，重新整理不會不見）；上傳至 GitHub 網址即可多人同步。";
+            }
+          }, 2500);
+        }
+      } catch (e) {
+        $("#dbst").textContent = "ℹ️ 本機離線模式（重新整理資料會保留）";
+      }
+
+      function ask(label, cur, cb) {
+        const o = document.createElement("div");
+        o.style.cssText =
+          "position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px";
+        o.innerHTML = `<div class="card" style="width:100%;max-width:420px;margin:0"><h2>${esc(
+          label
+        )}</h2><div class="add"><input type="text" id="askin" maxlength="80"><button type="button" class="pri" id="askok">儲存</button></div><p class="hint" style="cursor:pointer" id="askno">取消</p></div>`;
+        document.body.appendChild(o);
+        const i = o.querySelector("#askin");
+        i.value = cur;
+        i.focus();
+        const done = () => o.remove();
+        o.querySelector("#askno").onclick = done;
+        const ok = () => {
+          const v = i.value.trim();
+          done();
+          cb(v);
+        };
+        o.querySelector("#askok").onclick = ok;
+        i.onkeydown = (e) => {
+          if (e.key === "Enter") ok();
+        };
+      }
+
+      /* 投票與刪除自訂選項 */
+      $("#poll").onclick = async (e) => {
+        const delBtn = e.target.closest("[data-delopt]");
+        if (delBtn) {
+          e.stopPropagation();
+          const delId = decode(delBtn.dataset.delopt);
+          // 先更新本機畫面與儲存
+          opts = opts.filter((o) => o.id !== delId);
+          const affectedVotes = votes.filter((v) => v.opt === delId);
+          votes = votes.filter((v) => v.opt !== delId);
+          LS.set("yl-opts", opts);
+          LS.set("yl-votes", votes);
+          renderPoll();
+          toast("已刪除選項");
+          // 同步刪除雲端資料
+          if (db) {
+            try {
+              await deleteDoc(doc(db, "pollopts", delId));
+              for (const v of affectedVotes) {
+                if (v.id) await deleteDoc(doc(db, "votes", v.id));
+              }
+            } catch (err) {}
+          }
+          return;
+        }
+
+        const o = e.target.closest(".opt");
+        if (!o) return;
+        const name = $("#voter-name").value.trim();
+        if (!name) {
+          toast("請先輸入你的姓名再投票喔！");
+          $("#voter-name").focus();
+          return;
+        }
+        LS.set("yl-nick", name);
+        if (!$("#nick").value) $("#nick").value = name;
+
+        const optId = decode(o.dataset.o);
+        const docId = "v_" + encodeURIComponent(name);
+        const voteData = { id: docId, name, opt: optId, ts: Date.now() };
+
+        // 立即更新本機快取與畫面
+        votes = votes.filter((v) => v.name !== name);
+        votes.push(voteData);
+        LS.set("yl-votes", votes);
+        renderPoll();
+        toast(name + " 已完成投票！");
+
+        // 同步寫入雲端
+        if (db) {
+          try {
+            await setDoc(doc(db, "votes", docId), {
+              name,
+              opt: optId,
+              ts: voteData.ts,
+            });
+          } catch (err) {}
+        }
+      };
+
+      /* 新增自訂投票選項 */
+      async function addPollOpt() {
+        const v = $("#newopt").value.trim();
+        if (!v) {
+          toast("請先輸入要新增的選項名稱");
+          $("#newopt").focus();
+          return;
+        }
+        const newId = "o" + Date.now().toString(36);
+
+        // 立即更新本機快取與畫面
+        opts.push({ id: newId, l: v });
+        LS.set("yl-opts", opts);
+        $("#newopt").value = "";
+        renderPoll();
+        toast("已新增選項：" + v);
+
+        // 同步寫入雲端
+        if (db) {
+          try {
+            await setDoc(doc(db, "pollopts", newId), { label: v });
+          } catch (err) {}
+        }
+      }
+      $("#addopt").onclick = addPollOpt;
+      $("#newopt").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addPollOpt();
+        }
+      });
+
+      /* 留言板送出 */
+      $("#send").onclick = async () => {
+        const t = $("#msgtxt").value.trim();
+        const n = $("#nick").value.trim() || $("#voter-name").value.trim();
+        if (!t) {
+          toast("請先輸入留言內容");
+          $("#msgtxt").focus();
+          return;
+        }
+        if (n) LS.set("yl-nick", n);
+
+        const ts = Date.now();
+        const msgObj = { name: n, text: t, ts };
+
+        // 立即更新本機快取與畫面（重新整理不會不見）
+        msgs.unshift(msgObj);
+        LS.set("yl-msgs", msgs);
+        $("#msgtxt").value = "";
+        renderMsgs();
+        toast("留言已送出");
+
+        // 同步寫入雲端
+        if (db) {
+          try {
+            await setDoc(
+              doc(
+                db,
+                "msgs",
+                "m" + ts + Math.random().toString(36).slice(2, 5)
+              ),
+              msgObj
+            );
+          } catch (err) {}
+        }
+      };
+      $("#msgtxt").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") $("#send").click();
+      });
+
+      /* 成員職位與電話編輯 */
+      $("#members").onclick = (e) => {
+        const r = e.target.closest(".rl");
+        if (r) {
+          const n = r.dataset.n,
+            cur =
+              roles[n] !== undefined
+                ? roles[n]
+                : (M.find((m) => m[0] === n) || [])[1];
+          ask(n + " 的職位（多個用頓號分隔）", cur || "", async (v) => {
+            roles[n] = v;
+            LS.set("yl-roles", roles);
+            renderMembers();
+            toast("已更新職位");
+            if (db) {
+              try {
+                await setDoc(doc(db, "roles", n), { v });
+              } catch (err) {}
+            }
+          });
+          return;
+        }
+        const p = e.target.closest(".ph");
+        if (!p) return;
+        const n = p.dataset.n;
+        ask(n + " 的手機號碼", phones[n] || "", async (v) => {
+          phones[n] = v;
+          LS.set("yl-phones", phones);
+          renderMembers();
+          toast("已更新手機號碼");
+          if (db) {
+            try {
+              await setDoc(doc(db, "phones", n), { v });
+            } catch (err) {}
+          }
+        });
+      };
+    </script>
+  </body>
+</html>
