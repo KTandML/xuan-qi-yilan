@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>玄炁殿 115年12月宜蘭進香</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--mute:#7a6a58;--line:#e6dccb;--red:#b3261e;--gold:#c8902a;--soft:#fbeee0;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -27,8 +28,12 @@ h2{font-size:17px;margin:0 0 8px;color:var(--red)}h3{font-size:15px;margin:14px 
 .ev{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}.ev:first-of-type{border-top:0}
 .t{flex:0 0 92px;font-weight:700;color:var(--gold);font-size:14px}
 .b{flex:1}.b small{display:block;color:var(--mute)}
+.spot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.spot-head a.spot-link{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.spot-head a.spot-link:hover{opacity:.8}
+.spot-thumb{width:104px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex-shrink:0}
 .drive{margin:2px 0 2px 102px;font-size:13px;color:var(--mute)}
-a.map{display:inline-block;margin-top:4px;font-size:13px;color:var(--red);text-decoration:none;border:1px solid var(--red);border-radius:99px;padding:1px 10px}
+a.map{display:inline-block;margin-top:4px;margin-right:6px;font-size:13px;color:var(--red);text-decoration:none;border:1px solid var(--red);border-radius:99px;padding:1px 10px}
 .row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}.row:first-child{border-top:0}
 .role{color:var(--mute);font-size:13px}
 .tag{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0;font-size:14px}
@@ -37,9 +42,10 @@ ul{padding-left:20px;margin:4px 0}li{margin:3px 0}
 .ck{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
 .ck input{width:20px;height:20px;accent-color:var(--red)}.ck label{flex:1}.ck.done label{text-decoration:line-through;color:var(--mute)}
 .ck .x{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
-.add{display:flex;gap:6px;margin-top:8px;align-items:center}
+.add{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
 input[type=text]{flex:1;width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit}
 button.pri{flex-shrink:0;white-space:nowrap;border:0;background:var(--red);color:#fff;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+button.sec{flex-shrink:0;white-space:nowrap;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
 .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--gold);width:0}
 .opt{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
 .opt-top{display:flex;align-items:center;gap:8px;width:100%}.opt-top span{flex:1}.opt-top b{color:var(--red)}
@@ -47,6 +53,14 @@ button.pri{flex-shrink:0;white-space:nowrap;border:0;background:var(--red);color
 .opt-del:hover{color:var(--red);background:var(--line)}
 .opt-voters{font-size:12px;color:var(--mute)}
 .opt.me{border-color:var(--red);background:var(--soft)}
+.gift-item{border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;background:var(--bg)}
+.gift-item label{display:flex;align-items:flex-start;gap:8px;font-weight:700;cursor:pointer}
+.gift-meta{margin-top:4px;padding-left:24px;font-size:13px;color:var(--mute)}
+.gift-meta a{color:var(--red);text-decoration:none;margin-right:8px}
+.gift-meta a:hover{text-decoration:underline}
+#osm-map{width:100%;height:330px;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+.car-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.car-status-box{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:14px}
 .msg{padding:10px 0;border-top:1px dashed var(--line)}.msg .meta{font-size:12px;color:var(--mute)}.msg p{margin:2px 0;white-space:pre-wrap;word-break:break-word}
 .hint{color:var(--mute);font-size:13px}
 </style>
@@ -62,21 +76,21 @@ button.pri{flex-shrink:0;white-space:nowrap;border:0;background:var(--red);color
 <div class="ev"><div class="t">子時<br>00:00–01:00</div><div class="b">開始準備：事前檢查、淨車、請聖物</div></div></div>
 
 <div class="card"><h2>Day 1・12/12 夜衝參拜 ➔ 傳藝漫遊 ➔ 酒廠巡禮 ➔ 民宿趴</h2>
-<div class="ev"><div class="t">01:00</div><div class="b">台中梧棲出發<small>02:30 育嘉車載家芳；前往梅花山三清宮約 1.5 小時，車上輪流休息補眠</small></div></div>
-<div class="ev"><div class="t">05:00</div><div class="b">抵達宜蘭梅花山三清宮<small>停留約 1.5 小時</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭梅花山三清宮&travelmode=driving">🗺 導航</a></div></div>
+<div class="ev"><div class="t">01:00</div><div class="b">台中梧棲出發<small>02:30 育嘉車載到家芳；車上輪流休息補眠。<br>育嘉車走國道 1 號（休息站停湖口）；霖毓車走國道 3 號（休息站停關西）</small></div></div>
+<div class="ev"><div class="t">05:00</div><div class="b"><div class="spot-head"><span>抵達宜蘭梅花山<a class="spot-link" target="_blank" rel="noopener" href="https://sanching.org.tw/">宜蘭三清宮</a></span><img class="spot-thumb" src="三清宮.webp" alt="宜蘭三清宮"></div><small>停留約 2.5 小時</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭梅花山三清宮&travelmode=driving">🗺 導航</a></div></div>
 <div class="ev"><div class="t">06:30</div><div class="b">享用早餐</div></div>
-<div class="ev"><div class="t">08:00–08:30</div><div class="b">宜蘭幾米公園<small>停留 30 分鐘</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭幾米公園&travelmode=driving">🗺 導航</a></div></div>
+<div class="ev"><div class="t">08:00–08:30</div><div class="b"><div class="spot-head"><a class="spot-link" target="_blank" rel="noopener" href="https://travel.yilan.gov.tw/zh-tw/attraction/232/">幾米公園</a><img class="spot-thumb" src="幾米公園.jpeg" alt="幾米公園"></div><small>停留 30 分鐘</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭幾米公園&travelmode=driving">🗺 導航</a></div></div>
 <div class="drive">🚗 車程約 30 分鐘</div>
-<div class="ev"><div class="t">09:00–13:00</div><div class="b">國立傳統藝術中心（宜蘭傳藝園區）<small>停留 4 小時。園區大、好拍照！手作 DIY、逛老街、看民俗表演。午餐自理（餐廳小吃多）。已購票</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=國立傳統藝術中心&travelmode=driving">🗺 導航</a></div></div>
+<div class="ev"><div class="t">09:00–13:00</div><div class="b"><div class="spot-head"><span>國立傳統藝術中心（<a class="spot-link" target="_blank" rel="noopener" href="https://www.px-sunmake.org.tw/">宜蘭傳藝園區</a>）</span><img class="spot-thumb" src="宜蘭傳藝園區.jpeg" alt="宜蘭傳藝園區"></div><small>停留 4 小時。園區大、好拍照！手作 DIY、逛老街、看民俗表演。午餐自理（餐廳小吃多）。已購票</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=國立傳統藝術中心&travelmode=driving">🗺 導航</a></div></div>
 <div class="drive">🚗 車程約 25 分鐘</div>
-<div class="ev"><div class="t">13:30–15:00</div><div class="b">金車噶瑪蘭威士忌酒廠<small>停留 1.5 小時。參觀生產線、品酒（開車者請勿飲酒）；二樓伯朗咖啡館可休憩。現場購票</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=金車噶瑪蘭威士忌酒廠&travelmode=driving">🗺 導航</a></div></div>
+<div class="ev"><div class="t">13:30–15:00</div><div class="b"><div class="spot-head"><a class="spot-link" target="_blank" rel="noopener" href="https://www.kavalanwhisky.com/zh-tw/intro.php?ref=cmVzZXJ2YXRpb24ucGhw">金車噶瑪蘭酒廠</a><img class="spot-thumb" src="金車噶瑪蘭酒廠.jpeg" alt="金車噶瑪蘭酒廠"></div><small>停留 1.5 小時。參觀生產線、品酒（開車者請勿飲酒）；二樓伯朗咖啡館可休憩。現場購票</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=金車噶瑪蘭威士忌酒廠&travelmode=driving">🗺 導航</a></div></div>
 <div class="drive">🚗 車程約 20 分鐘</div>
-<div class="ev"><div class="t">15:30</div><div class="b">辦理入住「家太幸福」民宿 ＆ 歡樂 Night<small>15:30–16:30 放置行李、小人躲貓貓遊戲</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭家太幸福民宿&travelmode=driving">🗺 導航</a></div></div>
+<div class="ev"><div class="t">15:30</div><div class="b"><div class="spot-head"><span>辦理入住「<a class="spot-link" target="_blank" rel="noopener" href="https://sweethome-bnb.com/">家太幸福</a>」民宿 ＆ 歡樂 Night</span><img class="spot-thumb" src="家太幸福.jpeg" alt="家太幸福"></div><small>15:30–16:30 放置行李、小人躲貓貓遊戲</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭家太幸福民宿&travelmode=driving">🗺 導航</a></div></div>
 <div class="ev"><div class="t">16:30</div><div class="b">生火<small>晚餐：民宿烤肉 BBQ ＋ 歡樂火鍋趴</small></div></div>
 <div class="ev"><div class="t">夜間</div><div class="b">開趴模式！唱 KTV、打麻將、玩桌遊、聊天</div></div></div>
 
 <div class="card"><h2>Day 2・12/13（日）睡到自然醒 ➔ 澎湃海鮮 ➔ 輕鬆賦歸</h2>
-<div class="ev"><div class="t">11:00</div><div class="b">家太幸福民宿・慢活晨光</div></div>
+<div class="ev"><div class="t">11:00</div><div class="b"><div class="spot-head"><a class="spot-link" target="_blank" rel="noopener" href="https://sweethome-bnb.com/">家太幸福</a><span>民宿・慢活晨光</span><img class="spot-thumb" src="家太幸福.jpeg" alt="家太幸福"></div></div></div>
 <div class="ev"><div class="t">11:30–12:30</div><div class="b">午餐：大溪漁港海鮮合菜<small>（待投票，見留言板）</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=大溪漁港&travelmode=driving">🗺 導航</a></div></div>
 <div class="ev"><div class="t">12:30</div><div class="b">車程返回台中梧棲</div></div></div>
 </section>
@@ -84,8 +98,8 @@ button.pri{flex-shrink:0;white-space:nowrap;border:0;background:var(--red);color
 <section id="s-mem">
 <div class="card"><h2>👥 成員與職位</h2><div id="members"></div><p class="hint" id="memst">點職位或手機即可編輯，修改後所有人的網頁都會同步更新。</p></div>
 <div class="card"><h2>🚗 車輛分配</h2>
-<h3>育嘉車（司機：育嘉；換手：宸星、家芳）</h3><div id="car1"></div>
-<h3>霖毓車（司機：霖毓）</h3><div id="car2"></div></div>
+<h3>育嘉車（司機：育嘉；換手：宸星、家芳）｜國道 1 號（休息站停湖口）</h3><div id="car1"></div>
+<h3>霖毓車（司機：霖毓）｜國道 3 號（休息站停關西）</h3><div id="car2"></div></div>
 <div class="card"><h2>🍖 晚餐分組</h2>
 <h3>烤肉組</h3><span class="tag">家芳</span><span class="tag">于珊</span><span class="tag">子顥</span><span class="tag">靜儀</span>
 <h3>清潔組</h3><span class="tag">壬君</span><span class="tag">宸星</span><span class="tag">芸溱</span>
@@ -103,6 +117,8 @@ button.pri{flex-shrink:0;white-space:nowrap;border:0;background:var(--red);color
 <h2>⚠️特別注意⚠️</h2>
 <p>當天11日晚上11點過後就不可以再吃葷❗️❗️❗️<br>要等到進香完才可以吃葷❗️❗️❗️</p>
 </div>
+<div class="card"><h2>🌧 天雨路滑～注意安全～記得帶雨具</h2>
+</div>
 <div class="card"><h2>👔 12月宜蘭進香服裝</h2>
 <ul><li>👦 男生：冬季外套＋夏季短袖辦事服＆黑長褲</li><li>👧 女生：冬季外套＋冬季長袖辦事服＆黑長褲</li></ul>
 <p>⚠️ 進香完畢可換回自帶的便服，記得注意保暖喔！</p></div>
@@ -118,7 +134,79 @@ button.pri{flex-shrink:0;white-space:nowrap;border:0;background:var(--red);color
 <div id="packs"></div>
 </section>
 
+<section id="s-loc">
+<div class="card">
+  <h2>📍 雙車即時定位</h2>
+  <div class="add" style="margin-top:0">
+    <button type="button" class="pri" id="btn-gps-yujia">📡 啟動「育嘉車」GPS 回報</button>
+    <button type="button" class="sec" id="btn-gps-linyu">📡 啟動「霖毓車」GPS 回報</button>
+    <button type="button" class="sec" id="btn-gps-stop">⏹ 停止回報</button>
+    <button type="button" class="sec" id="btn-gps-sim">🧪 模擬雙車前進測試</button>
+  </div>
+  <p class="hint" id="gps-status" style="margin:8px 0 0">目前狀態：尚未啟動本機 GPS 回報（仍可接收其他裝置即時同步）</p>
+  <div id="osm-map"></div>
+  <div class="car-status-grid">
+    <div class="car-status-box">
+      <div><strong>育嘉車（國1・休息站停湖口）</strong></div>
+      <div id="loc-yujia-info" class="hint" style="margin-top:4px">尚未收到座標</div>
+    </div>
+    <div class="car-status-box">
+      <div><strong>霖毓車（國3・休息站停關西）</strong></div>
+      <div id="loc-linyu-info" class="hint" style="margin-top:4px">尚未收到座標</div>
+    </div>
+  </div>
+</div>
+</section>
+
 <section id="s-board">
+<div class="card">
+  <h2>🎁 要不要買伴手禮投票（5 個選項）</h2>
+  <p class="hint" style="margin:0 0 8px">請先在上方或下方輸入姓名，選擇選項後按「送出伴手禮投票」即可雲端同步。</p>
+  <div class="add" style="margin-top:0;margin-bottom:8px">
+    <input type="text" id="gift-voter-name" placeholder="投票人姓名" maxlength="16">
+  </div>
+
+  <div class="gift-item">
+    <label><input type="radio" name="gift-choice" value="(1) 奕順軒 羅東民權店" checked> (1) 奕順軒 羅東民權店</label>
+    <div class="gift-meta">
+      <div>官網：<a href="https://www.pon.com.tw/" target="_blank" rel="noopener">https://www.pon.com.tw/</a></div>
+      <div>導航：265宜蘭縣羅東鎮賢文里民權路160號 <a href="https://www.openstreetmap.org/search?query=265%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%BE%85%E6%9D%B1%E9%8E%AE%E8%B3%A2%E6%96%87%E9%87%8C%E6%B0%91%E6%AC%8A%E8%B7%AF160%E8%99%9F" target="_blank" rel="noopener">🗺 地圖導航</a></div>
+    </div>
+  </div>
+
+  <div class="gift-item">
+    <label><input type="radio" name="gift-choice" value="(2) 諾貝爾奶凍 - 羅東店"> (2) 諾貝爾奶凍 - 羅東店</label>
+    <div class="gift-meta">
+      <div>官網：<a href="http://www.cakenobel.com.tw/" target="_blank" rel="noopener">http://www.cakenobel.com.tw/</a></div>
+      <div>導航：265宜蘭縣羅東鎮公正里公正路188號 <a href="https://www.openstreetmap.org/search?query=265%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%BE%85%E6%9D%B1%E9%8E%AE%E5%85%AC%E6%AD%A3%E9%87%8C%E5%85%AC%E6%AD%A3%E8%B7%AF188%E8%99%9F" target="_blank" rel="noopener">🗺 地圖導航</a></div>
+    </div>
+  </div>
+
+  <div class="gift-item">
+    <label><input type="radio" name="gift-choice" value="(3) 越穗香手作甜點 羅東店"> (3) 越穗香手作甜點 羅東店</label>
+    <div class="gift-meta">
+      <div>官網：<a href="http://www.yss-cake.com.tw/" target="_blank" rel="noopener">http://www.yss-cake.com.tw/</a></div>
+      <div>導航：265宜蘭縣羅東鎮成功里體育路9號 <a href="https://www.openstreetmap.org/search?query=265%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%BE%85%E6%9D%B1%E9%8E%AE%E6%88%90%E5%8A%9F%E9%87%8C%E9%AB%94%E8%82%B2%E8%B7%AF9%E8%99%9F" target="_blank" rel="noopener">🗺 地圖導航</a></div>
+    </div>
+  </div>
+
+  <div class="gift-item">
+    <label><input type="radio" name="gift-choice" value="(4) 不要"> (4) 不要</label>
+  </div>
+
+  <div class="gift-item">
+    <label><input type="radio" name="gift-choice" value="(5) 自行新增" id="gift-custom-radio"> (5) 自行新增</label>
+    <div class="gift-meta" style="padding-left:0;margin-top:6px">
+      <input type="text" id="gift-custom-text" placeholder="請輸入想新增的伴手禮店家或品項" maxlength="50">
+    </div>
+  </div>
+
+  <div class="add">
+    <button type="button" class="pri" id="submit-gift-vote">送出伴手禮投票</button>
+  </div>
+  <div id="gift-poll-result" style="margin-top:10px"></div>
+</div>
+
 <div class="card">
   <h2>🗳 12/13 午餐投票</h2>
   <div class="add" style="margin-top:0;margin-bottom:10px">
@@ -137,6 +225,7 @@ button.pri{flex-shrink:0;white-space:nowrap;border:0;background:var(--red);color
 </section>
 </main>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -158,16 +247,51 @@ const decode=s=>{const t=document.createElement("textarea");t.innerHTML=s;return
 
 function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#b3261e;color:#fff;padding:10px 14px;border-radius:10px;z-index:100;text-align:center";document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
 
-/* tabs */
-const tabs=[["plan","📅 行程"],["mem","👥 成員"],["note","⚠️ 注意事項"],["pack","🎒 行李"],["board","💬 留言板"]];
+/* Leaflet + OpenStreetMap 雙車定位初始化 */
+let osmMap = null, yujiaMarker = null, linyuMarker = null;
+function initOsmMap() {
+  if (osmMap || typeof L === "undefined") return;
+  osmMap = L.map("osm-map").setView([24.85, 121.05], 9);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012",
+  maxZoom: 19
+}).addTo(osmMap);
+
+  const savedCars = LS.get("yl-cars", {});
+  const yPos = savedCars.yujia && typeof savedCars.yujia.lat === "number" ? [savedCars.yujia.lat, savedCars.yujia.lng] : [24.902, 121.045];
+  const lPos = savedCars.linyu && typeof savedCars.linyu.lat === "number" ? [savedCars.linyu.lat, savedCars.linyu.lng] : [24.798, 121.176];
+
+  yujiaMarker = L.circleMarker(yPos, { radius: 10, color: "#1d4ed8", fillColor: "#3b82f6", fillOpacity: 0.9 }).addTo(osmMap).bindPopup("育嘉車（國1・停湖口）");
+  linyuMarker = L.circleMarker(lPos, { radius: 10, color: "#047857", fillColor: "#10b981", fillOpacity: 0.9 }).addTo(osmMap).bindPopup("霖毓車（國3・停關西）");
+}
+
+function renderCarBox(key, data) {
+  const el = $(key === "yujia" ? "#loc-yujia-info" : "#loc-linyu-info");
+  const marker = key === "yujia" ? yujiaMarker : linyuMarker;
+  const label = key === "yujia" ? "育嘉車（國1・停湖口）" : "霖毓車（國3・停關西）";
+  if (!data || typeof data.lat !== "number" || typeof data.lng !== "number") return;
+  if (marker) {
+    marker.setLatLng([data.lat, data.lng]);
+    marker.setPopupContent(`${label}<br>更新：${esc(data.timeStr || "")}`);
+  }
+  if (el) {
+    el.innerHTML = `座標：${data.lat.toFixed(5)}, ${data.lng.toFixed(5)}<br>更新：${esc(data.timeStr || "-")}（${esc(data.mode || "同步")}）`;
+  }
+}
+
+/* tabs（［即時定位］放在［留言板］之前） */
+const tabs=[["plan","📅 行程"],["mem","👥 成員"],["note","⚠️ 注意事項"],["pack","🎒 行李"],["loc","📍 即時定位"],["board","💬 留言板"]];
 $("#nav").innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
 function show(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
 document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
+if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0);
+if(t==="loc"){initOsmMap();setTimeout(()=>{if(osmMap)osmMap.invalidateSize()},120)}}
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)};
-show(tabs.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):"plan");
+const initialTab=tabs.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):"plan";
+show(initialTab);
+if(initialTab!=="loc")initOsmMap();
 
-/* members (支援雲端即時同步) */
+/* members */
 const M=[["霖毓","堂主、霖毓車司機"],["育嘉","準副堂主、現任爐主、育嘉車司機、食材飲料採買"],["宸星","準爐主、現任採購組長、育嘉車換手司機、食材飲料採買"],["家芳","準副爐主、會計、育嘉車換手司機、行程規劃"],["于珊","成員"],["芸溱","成員"],["壬君","成員"],["子顥","成員"],["靜儀","成員"]];
 const defaultPhones={"霖毓":"0931319955","育嘉":"0963755685","宸星":"0984528810","家芳":"0922080455","于珊":"0905712022","壬君":"0937730969","子顥":"0928005245","靜儀":"0932177088"};
 const phones={...defaultPhones, ...LS.get("yl-phones",{})};
@@ -212,21 +336,30 @@ $("#packs").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.
 renderPack();
 $("#rst").onclick=function(){if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="再按一次確認還原";return}P={done:{},extra:{},gone:{}};LS.set("yl-pack",P);renderPack();this.dataset.s="";this.textContent="還原預設";toast("已還原預設行李清單")};
 
-/* 姓名投票與留言（本機快取 + 雲端即時同步） */
+/* 姓名、投票、伴手禮投票與留言 */
 const savedName=LS.get("yl-nick","");
 $("#voter-name").value=savedName;
 $("#nick").value=savedName;
+$("#gift-voter-name").value=savedName;
 
 $("#voter-name").addEventListener("input",e=>{
 const v=e.target.value;LS.set("yl-nick",v);
 if(!$("#nick").value)$("#nick").value=v;
+if(!$("#gift-voter-name").value)$("#gift-voter-name").value=v;
 renderPoll();
+});
+$("#gift-voter-name").addEventListener("input",e=>{
+const v=e.target.value;LS.set("yl-nick",v);
+if(!$("#voter-name").value)$("#voter-name").value=v;
+if(!$("#nick").value)$("#nick").value=v;
 });
 
 let votes=LS.get("yl-votes",[]);
 let opts=LS.get("yl-opts",[]);
+let giftVotes=LS.get("yl-gift-votes",[]);
 let msgs=LS.get("yl-msgs",[]);
 const BASE=["大溪漁港吃海鮮","睡到飽直接回台中"];
+const GIFT_BASE=["(1) 奕順軒 羅東民權店","(2) 諾貝爾奶凍 - 羅東店","(3) 越穗香手作甜點 羅東店","(4) 不要"];
 
 function renderPoll(){
 const fixed=BASE.map((l,i)=>({id:"b"+i,l,custom:false}));
@@ -248,10 +381,23 @@ ${voterNames?`<div class="opt-voters">已投：${esc(voterNames)}</div>`:''}
 }).join("")+`<p class="hint">共 ${votes.length} 人投票，輸入姓名後點選項即可投票／改票</p>`;
 }
 
+function renderGiftPoll(){
+const map={};
+GIFT_BASE.forEach(opt=>{map[opt]=[]});
+giftVotes.forEach(v=>{
+  const ch=v.choice||"(4) 不要";
+  if(!map[ch])map[ch]=[];
+  map[ch].push(v.name||"匿名");
+});
+$("#gift-poll-result").innerHTML=Object.entries(map).map(([opt,names])=>
+  `<div class="row"><span><b>${esc(opt)}</b> <span class="hint">(${esc(names.join("、")||"尚未投票")})</span></span><b>${names.length} 票</b></div>`
+).join("")+`<p class="hint">伴手禮共 ${giftVotes.length} 人投票</p>`;
+}
+
 function renderMsgs(){
 $("#msgs").innerHTML=msgs.length?msgs.map(m=>`<div class="msg"><div class="meta">${esc(m.name||"匿名")}・${new Date(m.ts).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}</div><p>${esc(m.text)}</p></div>`).join(""):'<p class="hint">還沒有留言，來搶頭香吧！</p>';
 }
-renderPoll();renderMsgs();
+renderPoll();renderGiftPoll();renderMsgs();
 
 /* Firebase 雲端連線 */
 let db=null, cloudReady=false;
@@ -269,7 +415,7 @@ try {
 
   onSnapshot(query(collection(db,"msgs"),orderBy("ts","desc"),limit(100)),s=>{
     cloudReady = true;
-    $("#dbst").textContent = "✅ 已連線雲端，大家看到的是同一份投票、留言與成員資料";
+    $("#dbst").textContent = "✅ 已連線雲端，大家看到的是同一份定位、投票、留言與成員資料";
     $("#memst").textContent = "✅ 已連線雲端：點職位或手機即可編輯，修改後所有人的網頁都會同步更新。";
     msgs = s.docs.map(d=>d.data());
     LS.set("yl-msgs", msgs);
@@ -281,6 +427,13 @@ try {
     votes = s.docs.map(d=>({id:d.id,...d.data()}));
     LS.set("yl-votes", votes);
     renderPoll();
+  }, er);
+
+  onSnapshot(collection(db,"gift_votes"),s=>{
+    cloudReady = true;
+    giftVotes = s.docs.map(d=>({id:d.id,...d.data()}));
+    LS.set("yl-gift-votes", giftVotes);
+    renderGiftPoll();
   }, er);
 
   onSnapshot(collection(db,"pollopts"),s=>{
@@ -304,6 +457,16 @@ try {
     renderMembers();
   }, er);
 
+  onSnapshot(collection(db,"vehicles"),s=>{
+    cloudReady = true;
+    const savedCars = LS.get("yl-cars", {});
+    s.docs.forEach(d=>{
+      savedCars[d.id] = d.data();
+      renderCarBox(d.id, d.data());
+    });
+    LS.set("yl-cars", savedCars);
+  }, er);
+
   if (isLocalFile) {
     setTimeout(() => {
       if (!cloudReady) {
@@ -315,9 +478,86 @@ try {
   $("#dbst").textContent = "ℹ️ 本機離線模式";
 }
 
+/* 雙車 GPS 上傳與模擬 */
+let watchId = null, lastCarWrite = 0;
+async function pushCarPos(key, payload, force = false) {
+  const now = Date.now();
+  if (!force && now - lastCarWrite < 3500) return;
+  lastCarWrite = now;
+  const full = { ...payload, timeStr: new Date().toLocaleTimeString("zh-TW"), ts: now };
+  const savedCars = LS.get("yl-cars", {});
+  savedCars[key] = full;
+  LS.set("yl-cars", savedCars);
+  renderCarBox(key, full);
+  if (db) {
+    try { await setDoc(doc(db, "vehicles", key), full, { merge: true }); }
+    catch(err) { toast("雲端定位同步失敗：" + err.message); }
+  }
+}
+
+function startCarWatch(key, label) {
+  if (!navigator.geolocation) { toast("此瀏覽器不支援 GPS 定位"); return; }
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  $("#gps-status").textContent = `📡 正在回報「${label}」即時位置…`;
+  watchId = navigator.geolocation.watchPosition(
+    pos => pushCarPos(key, { lat: pos.coords.latitude, lng: pos.coords.longitude, mode: "GPS 即時" }),
+    err => { $("#gps-status").textContent = "定位失敗：" + err.message; },
+    { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+  );
+}
+
+$("#btn-gps-yujia").onclick = () => startCarWatch("yujia", "育嘉車（國1・停湖口）");
+$("#btn-gps-linyu").onclick = () => startCarWatch("linyu", "霖毓車（國3・停關西）");
+$("#btn-gps-stop").onclick = () => {
+  if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+  $("#gps-status").textContent = "⏹ 已停止本機 GPS 回報";
+};
+
+let simStep = 0;
+$("#btn-gps-sim").onclick = async () => {
+  simStep += 1;
+  await pushCarPos("yujia", { lat: 24.902 - simStep * 0.03, lng: 121.045 + simStep * 0.05, mode: "模擬測試" }, true);
+  await pushCarPos("linyu", { lat: 24.798 - simStep * 0.02, lng: 121.176 + simStep * 0.04, mode: "模擬測試" }, true);
+  if (osmMap) osmMap.panTo([24.82 - simStep * 0.025, 121.15 + simStep * 0.045]);
+  $("#gps-status").textContent = `🧪 已模擬第 ${simStep} 步雙車移動`;
+};
+
+/* 伴手禮 5 選項投票 */
+$("#submit-gift-vote").onclick = async () => {
+  const name = ($("#gift-voter-name").value || $("#voter-name").value || $("#nick").value || "").trim();
+  if (!name) { toast("請先輸入投票人姓名！"); ($("#gift-voter-name").value ? $("#voter-name") : $("#gift-voter-name")).focus(); return; }
+  LS.set("yl-nick", name);
+  if (!$("#voter-name").value) $("#voter-name").value = name;
+  if (!$("#nick").value) $("#nick").value = name;
+  if (!$("#gift-voter-name").value) $("#gift-voter-name").value = name;
+
+  const picked = document.querySelector('input[name="gift-choice"]:checked');
+  if (!picked) return;
+  let choice = picked.value;
+  if (choice === "(5) 自行新增") {
+    const custom = $("#gift-custom-text").value.trim();
+    if (!custom) { toast("請輸入自訂伴手禮名稱！"); $("#gift-custom-text").focus(); return; }
+    choice = "(5) 自行新增：" + custom;
+  }
+
+  const docId = "g_" + encodeURIComponent(name);
+  const item = { id: docId, name, choice, ts: Date.now() };
+  giftVotes = giftVotes.filter(v => v.name !== name);
+  giftVotes.push(item);
+  LS.set("yl-gift-votes", giftVotes);
+  $("#gift-custom-text").value = "";
+  renderGiftPoll();
+  toast(name + " 已完成伴手禮投票：" + choice);
+
+  if (db) {
+    try { await setDoc(doc(db, "gift_votes", docId), item); }
+    catch(err) { toast("雲端伴手禮投票同步失敗：" + err.message); }
+  }
+};
+
 function ask(label,cur,cb){const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px";o.innerHTML=`<div class="card" style="width:100%;max-width:420px;margin:0"><h2>${esc(label)}</h2><div class="add"><input type="text" id="askin" maxlength="80"><button type="button" class="pri" id="askok">儲存</button></div><p class="hint" style="cursor:pointer" id="askno">取消</p></div>`;document.body.appendChild(o);const i=o.querySelector("#askin");i.value=cur;i.focus();const done=()=>o.remove();o.querySelector("#askno").onclick=done;const ok=()=>{const v=i.value.trim();done();cb(v)};o.querySelector("#askok").onclick=ok;i.onkeydown=e=>{if(e.key==="Enter")ok()}}
 
-/* 投票與刪除自訂選項 */
+/* 午餐投票與刪除自訂選項 */
 $("#poll").onclick=async e=>{
   const delBtn = e.target.closest("[data-delopt]");
   if (delBtn) {
@@ -347,6 +587,7 @@ $("#poll").onclick=async e=>{
   if(!name){toast("請先輸入你的姓名再投票喔！");$("#voter-name").focus();return}
   LS.set("yl-nick",name);
   if(!$("#nick").value)$("#nick").value=name;
+  if(!$("#gift-voter-name").value)$("#gift-voter-name").value=name;
 
   const optId = decode(o.dataset.o);
   const docId = "v_" + encodeURIComponent(name);
@@ -364,7 +605,7 @@ $("#poll").onclick=async e=>{
   }
 };
 
-/* 新增自訂投票選項 */
+/* 新增自訂午餐投票選項 */
 async function addPollOpt() {
   const v = $("#newopt").value.trim();
   if (!v) { toast("請先輸入要新增的選項名稱"); $("#newopt").focus(); return; }
@@ -387,7 +628,7 @@ $("#newopt").addEventListener("keydown", e => { if (e.key === "Enter") { e.preve
 /* 留言板送出 */
 $("#send").onclick=async()=>{
   const t=$("#msgtxt").value.trim();
-  const n=$("#nick").value.trim()||$("#voter-name").value.trim();
+  const n=$("#nick").value.trim()||$("#voter-name").value.trim()||$("#gift-voter-name").value.trim();
   if(!t){ toast("請先輸入留言內容"); $("#msgtxt").focus(); return; }
   if(n)LS.set("yl-nick",n);
 
